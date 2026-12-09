@@ -157,13 +157,19 @@ window.HISTORIA = {
       anio: "25/10/1966",
       titulo: "Fundación de Shin-Do Kan Nippon",
       texto: "El maestro Ángel Corzo Vega funda la escuela en Córdoba, exactamente 30 años después de la reunión de Naha.",
-      foto: "archivo-dojo", alt: "Foto de archivo: karatecas en el dojo"
+      foto: "historia-corzo-vega", alt: "El maestro Ángel Corzo Vega con su karategi"
     },
     {
       anio: "Pionero",
       titulo: "El karate competitivo en Córdoba",
       texto: "Corzo Vega fue pionero del karate deportivo en la provincia: impulsó los torneos de karate y fundó la federación, formando a generaciones de karatecas e instructores.",
       foto: "archivo-kumite", alt: "Foto de archivo: práctica de kumite"
+    },
+    {
+      anio: "1992",
+      titulo: "Tapa de Mundo Marcial",
+      texto: "La revista Mundo Marcial dedica su tapa de noviembre al maestro Ángel Corzo Vega: «El karate en Córdoba».",
+      foto: "historia-mundo-marcial-1992", alt: "Tapa de la revista Mundo Marcial de noviembre de 1992 con el maestro Ángel Corzo Vega"
     },
     {
       anio: "2005",
@@ -183,7 +189,7 @@ window.HISTORIA = {
     {
       anio: "Hoy",
       titulo: "Seis sedes en Córdoba",
-      texto: "Shin-Do Kan Nippon enseña Goju-Ryu a niños, cadetes y adultos en seis sedes de la ciudad y alrededores, como escuela integrante de ICFKP.",
+      texto: "Shin-Do Kan Nippon enseña Goju-Ryu a niños, cadetes y adultos en seis sedes de la ciudad y alrededores, como escuela integrante de ICFKP, bajo la dirección del Sensei Miguel Ángel Corzo, cinturón rojo y blanco, 6.º Dan.",
       foto: "grupo-sociedad-belgrano", alt: "Grupo de la escuela en Sociedad Belgrano"
     }
   ],
