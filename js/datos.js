@@ -9,7 +9,7 @@ window.CONTACTO = {
   whatsapp: "",
   instagram: "shindokannipponkaratedo",   // usuario sin "@"
   tiktok: "shindokannipponkaratedo",      // usuario sin "@"
-  facebook: "",    // URL completa
+  facebook: "https://www.facebook.com/profile.php?id=61595850598680",    // URL completa
   email: ""
 };
 
