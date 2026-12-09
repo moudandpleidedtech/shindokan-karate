@@ -54,9 +54,9 @@
     map.on("click", () => map.scrollWheelZoom.enable());
 
     SEDES.forEach((s, i) => {
-      const icon = L.divIcon({ className: "", html: `<div class="pin"><span>${i + 1}</span></div>`, iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -32] });
-      const m = L.marker([s.lat, s.lng], { icon, title: s.nombre }).addTo(map);
-      m.bindPopup(`<strong>${esc(s.nombre)}</strong>${esc(s.direccion)} · ${esc(s.zona)}<br><a href="${linkComoLlegar(s)}" target="_blank" rel="noopener">Cómo llegar →</a>`);
+      const icon = L.divIcon({ className: "", html: `<div class="pin${s.principal ? " pin--main" : ""}"><span>${i + 1}</span></div>`, iconSize: s.principal ? [40, 40] : [34, 34], iconAnchor: s.principal ? [20, 40] : [17, 34], popupAnchor: [0, -32] });
+      const m = L.marker([s.lat, s.lng], { icon, title: s.nombre, zIndexOffset: s.principal ? 500 : 0 }).addTo(map);
+      m.bindPopup(`${s.principal ? '<em class="popup-main">Sede principal</em>' : ""}<strong>${esc(s.nombre)}</strong>${esc(s.direccion)} · ${esc(s.zona)}<br><a href="${linkComoLlegar(s)}" target="_blank" rel="noopener">Cómo llegar →</a>`);
       m.on("click", () => seleccionar(s.id, { desdeMapa: true }));
       markers[s.id] = m;
     });
@@ -102,6 +102,7 @@
             <span class="sede__pin">${numero[s.id]}</span>
             <div>
               ${s.id === masCercana ? '<span class="sede__badge">Más cercana</span>' : ""}
+              ${s.principal ? '<span class="sede__badge sede__badge--main">Sede principal</span>' : ""}
               <h3>${esc(s.nombre)}</h3>
               <p class="sede__addr">${esc(s.direccion)} · ${esc(s.zona)}</p>
             </div>

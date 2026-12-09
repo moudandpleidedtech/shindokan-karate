@@ -15,13 +15,15 @@ window.CONTACTO = {
 
 /* Días: 1=lunes … 5=viernes.
    precisa: true  -> la coordenada corresponde al lugar exacto.
-   precisa: false -> coordenada del barrio/localidad (revisar y ajustar).   */
+   precisa: false -> coordenada del barrio/localidad (revisar y ajustar).
+   principal: true -> se marca como "Sede principal".                      */
 window.SEDES = [
   {
     id: "sociedad-belgrano",
     nombre: "Sociedad Belgrano",
     direccion: "Alem 1702",
     zona: "Córdoba Capital",
+    principal: true,
     lat: -31.384964, lng: -64.158395, precisa: true,
     clases: [
       { dias: [2, 4], desde: "19:00", hasta: "20:00", grupo: "Niños" },
@@ -84,6 +86,9 @@ window.SEDES = [
    <nombre>.webp (grande) y <nombre>-thumb.webp (miniatura).
    grupo: "hoy" (actualidad) o "archivo" (fotos históricas).            */
 window.GALERIA = [
+  { foto: "ninos-festejo-sociedad-belgrano", alt: "Pequeños karatecas festejando con sus medallas en Sociedad Belgrano", grupo: "hoy" },
+  { foto: "ninos-clase-instructora", alt: "Clase de niños junto a su instructora", grupo: "hoy" },
+  { foto: "ninos-medallas-sociedad-belgrano", alt: "Pequeños karatecas con sus medallas y cinturones en Sociedad Belgrano", grupo: "hoy" },
   { foto: "grupo-sociedad-belgrano", alt: "Grupo de karatecas en Sociedad Belgrano", grupo: "hoy" },
   { foto: "cinturones-negros-sociedad-belgrano", alt: "Cinturones negros de la escuela en Sociedad Belgrano", grupo: "hoy" },
   { foto: "entrenamiento-gimnasio", alt: "Entrenamiento en el gimnasio", grupo: "hoy", ancho: true },
