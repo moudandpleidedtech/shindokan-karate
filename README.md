@@ -26,7 +26,7 @@ sobre el punto exacto en Google Maps → copiar coordenadas → pegar en `lat`/`
 
 ## Pendientes
 - [ ] Coordenadas exactas de Nuestro Hogar III, Cooperativa Felipe Varela y Bouwer (`precisa: false`).
-- [ ] WhatsApp, Instagram, Facebook y email en `CONTACTO` (los íconos ya están visibles en gris como "próximamente").
+- [ ] WhatsApp, Facebook y email en `CONTACTO` (Instagram y TikTok ya activos) (los íconos ya están visibles en gris como "próximamente").
 
 ## Ver en local
 ```

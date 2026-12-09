@@ -343,19 +343,21 @@
 
   /* Íconos de redes: si el dato está vacío quedan visibles como "Próximamente". */
   const ICONOS = {
-    whatsapp: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/>',
     instagram: '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1v8c-.1 2.7-1.4 4-4.1 4.1h-8c-2.7-.1-4-1.4-4.1-4.1v-8C4 5.3 5.3 4 8 3.9h4Zm0-1.8H7.9C4.3 2.2 2.2 4.2 2 7.9v8.2c.2 3.7 2.2 5.7 5.9 5.9h8.2c3.7-.2 5.7-2.2 5.9-5.9V7.9c-.2-3.7-2.2-5.7-5.9-5.9H12Z"/>',
+    tiktok: '<path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/>',
+    whatsapp: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/>',
     facebook: '<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 22 12Z"/>',
     email: '<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"/>'
   };
   function renderSocial() {
     const urls = {
       whatsapp: linkWhatsApp("¡Hola! Quiero información para empezar karate."),
-      instagram: CONTACTO.instagram ? `https://instagram.com/${encodeURIComponent(CONTACTO.instagram)}` : "",
+      instagram: CONTACTO.instagram ? `https://www.instagram.com/${encodeURIComponent(CONTACTO.instagram)}/` : "",
+      tiktok: CONTACTO.tiktok ? `https://www.tiktok.com/@${encodeURIComponent(CONTACTO.tiktok)}` : "",
       facebook: CONTACTO.facebook || "",
       email: CONTACTO.email ? `mailto:${CONTACTO.email}` : ""
     };
-    const nombres = { whatsapp: "WhatsApp", instagram: "Instagram", facebook: "Facebook", email: "Email" };
+    const nombres = { whatsapp: "WhatsApp", instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", email: "Email" };
     const html = Object.keys(ICONOS).map((k) => {
       const svg = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONOS[k]}</svg>`;
       return urls[k]
@@ -370,9 +372,6 @@
     const extra = [];
     const wa = linkWhatsApp("¡Hola! Quiero información para empezar karate.");
     if (wa) extra.push(`<a class="btn btn--light" href="${wa}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>`);
-    if (CONTACTO.instagram) extra.push(`<a class="btn btn--outline-light" href="https://instagram.com/${encodeURIComponent(CONTACTO.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
-    if (CONTACTO.facebook) extra.push(`<a class="btn btn--outline-light" href="${esc(CONTACTO.facebook)}" target="_blank" rel="noopener">Facebook</a>`);
-    if (CONTACTO.email) extra.push(`<a class="btn btn--outline-light" href="mailto:${esc(CONTACTO.email)}">Email</a>`);
     if (extra.length) {
       cont.innerHTML = extra.join("") + '<a href="#sedes" class="btn btn--outline-light">Buscar mi sede</a>';
     }

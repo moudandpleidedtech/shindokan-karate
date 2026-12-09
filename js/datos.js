@@ -7,7 +7,8 @@
              Ej. Córdoba: 5493511234567                                    */
 window.CONTACTO = {
   whatsapp: "",
-  instagram: "",   // usuario sin "@", ej: "shindokan.cba"
+  instagram: "shindokannipponkaratedo",   // usuario sin "@"
+  tiktok: "shindokannipponkaratedo",      // usuario sin "@"
   facebook: "",    // URL completa
   email: ""
 };
