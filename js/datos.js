@@ -98,6 +98,98 @@ window.GALERIA = [
   { foto: "archivo-entrenamiento", alt: "Foto de archivo: entrenamiento en el dojo", grupo: "archivo" }
 ];
 
+/* NUESTRA HISTORIA — la sección se muestra sola cuando hay intro o hitos.
+   intro:   párrafos de texto (uno por elemento).
+   portada: foto de assets/fotos/ (sin extensión) que acompaña la intro.
+   cita:    frase opcional, ej. de un maestro fundador.
+   hitos:   línea de tiempo, en orden. "foto" es opcional.
+   Ejemplo de hito:
+     { anio: "19XX", titulo: "Fundación de la escuela", texto: "Qué pasó, quiénes, dónde.", foto: "archivo-dojo" } */
+window.HISTORIA = {
+  intro: [
+    "Shin-Do Kan Nippon Karate-Do fue fundada en Córdoba por nuestro maestro, Ángel Corzo Vega, el 25 de octubre de 1966.",
+    "La fecha no es una más: exactamente 30 años antes, el 25 de octubre de 1936, los grandes maestros de Okinawa se reunieron en Naha para adoptar oficialmente el nombre «karate», «mano vacía». En 2005 la Asamblea de la Prefectura de Okinawa proclamó ese día como el Día del Karate (Karate no Hi). Nuestra escuela cumple años el mismo día que el karate."
+  ],
+  portada: { foto: "archivo-filial-icfkp", texto: "Foto de archivo: filial ICFKP Argentina" },
+  cita: {
+    texto: "Hō wa gōjū o donto su: el camino de la respiración es duro y suave.",
+    autor: "Del Bubishi, frase de la que Chōjun Miyagi tomó el nombre Goju-Ryu"
+  },
+  hitos: [
+    { etapa: "Las raíces: Okinawa" },
+    {
+      anio: "1853–1915",
+      titulo: "Kanryō Higaonna",
+      texto: "Maestro del Naha-te, el karate de la ciudad de Naha. Estudió artes marciales en Fuzhou, China, y a su regreso a Okinawa formó a quien luego crearía el Goju-Ryu.",
+      foto: "historia-higaonna", alt: "Retrato de Kanryō Higaonna"
+    },
+    {
+      anio: "1888",
+      titulo: "Nace Chōjun Miyagi",
+      texto: "Nace en Naha. Siendo adolescente comienza a entrenar con Higaonna, junto a compañeros como Jūhatsu Kyoda.",
+      foto: "historia-miyagi-kyoda", alt: "Chōjun Miyagi y Jūhatsu Kyoda practicando"
+    },
+    {
+      anio: "1930",
+      titulo: "Nace el nombre Goju-Ryu",
+      texto: "Miyagi bautiza su estilo como Goju-Ryu, «escuela de lo duro y lo suave», inspirado en una frase del Bubishi, un antiguo texto de artes marciales.",
+      foto: "historia-miyagi", alt: "Retrato de Chōjun Miyagi (1938)"
+    },
+    {
+      anio: "1934",
+      titulo: "El karate cruza el océano",
+      texto: "Miyagi viaja a Hawái para enseñar en la comunidad okinawense: es uno de los maestros pioneros en enseñar karate fuera de Japón.",
+      foto: "historia-miyagi-hawaii", alt: "Chōjun Miyagi en Hawái junto a un grupo de personas (1934 o 1935)"
+    },
+    {
+      anio: "25/10/1936",
+      titulo: "La reunión de los maestros",
+      texto: "En Naha, maestros como Chōjun Miyagi, Chōtoku Kyan y Chōki Motobu se reúnen y acuerdan escribir karate como 空手, «mano vacía». Esa fecha es hoy el Día del Karate."
+    },
+    {
+      anio: "1953",
+      titulo: "El legado de Miyagi",
+      texto: "Muere Chōjun Miyagi. Sus alumnos, entre ellos Seikō Higa, Meitoku Yagi, Eiichi Miyazato, Seikichi Toguchi y Gōgen Yamaguchi, llevan el Goju-Ryu a todo el mundo.",
+      foto: "historia-seiko-higa", alt: "Seikō Higa, alumno de Chōjun Miyagi"
+    },
+    { etapa: "Nuestra escuela: Córdoba" },
+    {
+      anio: "25/10/1966",
+      titulo: "Fundación de Shin-Do Kan Nippon",
+      texto: "El maestro Ángel Corzo Vega funda la escuela en Córdoba, exactamente 30 años después de la reunión de Naha.",
+      foto: "archivo-dojo", alt: "Foto de archivo: karatecas en el dojo"
+    },
+    {
+      anio: "Pionero",
+      titulo: "El karate competitivo en Córdoba",
+      texto: "Corzo Vega fue pionero del karate deportivo en la provincia: impulsó los torneos de karate y fundó la federación, formando a generaciones de karatecas e instructores.",
+      foto: "archivo-kumite", alt: "Foto de archivo: práctica de kumite"
+    },
+    {
+      anio: "2005",
+      titulo: "El Día del Karate",
+      texto: "Okinawa proclama el 25 de octubre como Día del Karate. Desde entonces, el aniversario de nuestra escuela coincide con esta celebración."
+    },
+    {
+      anio: "2020",
+      titulo: "Hasta siempre, maestro",
+      texto: "El 9 de junio fallece el sensei Ángel Corzo Vega. Su enseñanza sigue viva en cada clase de la escuela."
+    },
+    {
+      anio: "2022",
+      titulo: "Torneo «Maestro Corzo Vega»",
+      texto: "La escuela organiza un torneo en homenaje a su fundador."
+    },
+    {
+      anio: "Hoy",
+      titulo: "Seis sedes en Córdoba",
+      texto: "Shin-Do Kan Nippon enseña Goju-Ryu a niños, cadetes y adultos en seis sedes de la ciudad y alrededores, como escuela integrante de ICFKP.",
+      foto: "grupo-sociedad-belgrano", alt: "Grupo de la escuela en Sociedad Belgrano"
+    }
+  ],
+  creditos: "Fotos históricas de Okinawa: Wikimedia Commons, dominio público / CC0. Miyagi en Hawái: restauración de Andreas Quast, licencia CC BY-SA 4.0."
+};
+
 /* Videos: assets/videos/<nombre>.mp4 + <nombre>.jpg (portada). */
 window.VIDEOS = [
   { video: "kata-1", titulo: "Kata con bo" },

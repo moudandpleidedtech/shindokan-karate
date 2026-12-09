@@ -278,6 +278,54 @@
     });
   }
 
+  function renderHistoria() {
+    const H = window.HISTORIA || {};
+    const intro = (H.intro || []).filter(Boolean);
+    const hitos = (H.hitos || []).filter((h) => h && (h.titulo || h.texto || h.etapa));
+    if (!intro.length && !hitos.length) { $$("[data-if-historia]").forEach((a) => a.remove()); return; }
+    $("#historia").hidden = false;
+
+    $("#historia-intro").innerHTML = intro.map((p) => `<p>${esc(p)}</p>`).join("");
+
+    const portada = $("#historia-portada");
+    if (H.portada && H.portada.foto) {
+      portada.hidden = false;
+      $("img", portada).src = fotoSrc(H.portada, false);
+      $("img", portada).alt = H.portada.texto || "";
+      $("figcaption", portada).textContent = H.portada.texto || "";
+    }
+
+    if (H.cita && H.cita.texto) {
+      const c = $("#historia-cita");
+      c.hidden = false;
+      $("p", c).textContent = `“${H.cita.texto}”`;
+      $("cite", c).textContent = H.cita.autor ? `— ${H.cita.autor}` : "";
+    }
+
+    let lado = 0;
+    $("#historia-hitos").innerHTML = hitos.map((h) => h.etapa
+      ? `<li class="etapa"><span>${esc(h.etapa)}</span></li>`
+      : `
+      <li class="hito${h.foto ? " has-foto" : ""}${lado++ % 2 ? " is-alt" : ""}">
+        <span class="hito__anio">${esc(h.anio || "")}</span>
+        <div class="hito__body">
+          ${h.titulo ? `<h3>${esc(h.titulo)}</h3>` : ""}
+          ${h.texto ? `<p>${esc(h.texto)}</p>` : ""}
+          ${h.foto ? `<img src="${fotoSrc(h, true)}" alt="${esc(h.alt || h.titulo || "")}" loading="lazy">` : ""}
+        </div>
+      </li>`).join("");
+
+    if (H.creditos) $("#historia-creditos").textContent = H.creditos;
+
+    if (GALERIA.some((f) => f.grupo === "archivo")) {
+      $("#historia-archivo").hidden = false;
+      $("#historia-archivo a").addEventListener("click", () => {
+        const chip = $('#galeria .chip[data-grupo="archivo"]');
+        if (chip) chip.click();
+      });
+    }
+  }
+
   function renderVideos() {
     if (!VIDEOS.length) return;
     $("#videos-wrap").hidden = false;
@@ -355,6 +403,7 @@
     renderLista();
     renderSemana();
     renderGaleria();
+    renderHistoria();
     renderVideos();
     eventosGaleria();
     renderContacto();

@@ -36,6 +36,7 @@
         <a href="#sedes">Sedes</a>
         <a href="#horarios">Horarios</a>
         <a href="#goju-ryu">Goju-Ryu</a>
+        <a href="#historia" data-if-historia>Historia</a>
         <a href="#clases">Clases</a>
         <a href="#galeria" data-if-galeria>Galería</a>
         <a href="#contacto" class="btn btn--sm">Inscribite</a>
@@ -145,6 +146,32 @@
       </div>
     </section>
 
+    <!-- NUESTRA HISTORIA (se muestra cuando hay contenido en HISTORIA, js/datos.js) -->
+    <section class="section section--ink historia" id="historia" hidden>
+      <div class="wrap">
+        <div class="historia__head">
+          <div>
+            <p class="eyebrow">Nuestro recorrido</p>
+            <h2>Nuestra historia</h2>
+            <div class="historia__intro" id="historia-intro"></div>
+          </div>
+          <figure class="historia__photo" id="historia-portada" hidden>
+            <img alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+        </div>
+        <blockquote class="historia__cita" id="historia-cita" hidden>
+          <p></p>
+          <cite></cite>
+        </blockquote>
+        <ol class="timeline" id="historia-hitos"></ol>
+        <p class="historia__more" id="historia-archivo" hidden>
+          <a href="#galeria" class="btn btn--outline-light">Ver fotos de archivo</a>
+        </p>
+        <p class="historia__creditos" id="historia-creditos"></p>
+      </div>
+    </section>
+
     <!-- CLASES -->
     <section class="section section--paper" id="clases">
       <div class="wrap">
@@ -189,7 +216,7 @@
         </header>
         <div class="filters" role="group" aria-label="Filtrar fotos">
           <button type="button" class="chip is-active" data-grupo="hoy">Hoy</button>
-          <button type="button" class="chip" data-grupo="archivo">Nuestra historia</button>
+          <button type="button" class="chip" data-grupo="archivo">Archivo</button>
           <button type="button" class="chip" data-grupo="todas">Todas</button>
         </div>
         <div class="gallery" id="galeria-grid"></div>
