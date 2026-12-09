@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shin-Do Kan Nippon Karate-Do · Goju-Ryu en Córdoba</title>
+  <meta name="description" content="Escuela de Karate-Do Goju-Ryu con 6 sedes en Córdoba. Clases para niños, cadetes y adultos. Encontrá la sede más cercana a tu casa.">
+  <meta name="theme-color" content="#d4000f">
+  <meta property="og:title" content="Shin-Do Kan Nippon Karate-Do · Córdoba">
+  <meta property="og:description" content="Karate Goju-Ryu para niños y adultos. 6 sedes en Córdoba: encontrá la más cercana.">
+  <meta property="og:image" content="https://moudandpleidedtech.github.io/shindokan-karate/assets/img/escudo-640.png">
+  <meta property="og:url" content="https://moudandpleidedtech.github.io/shindokan-karate/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&text=%E5%89%9B%E6%9F%94%E6%B5%81%E7%A9%BA%E6%89%8B%E9%81%93&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Inicio">
+        <img src="assets/img/escudo-192.webp" alt="" width="40" height="39">
+        <span>Shin-Do Kan <em>Nippon</em></span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav__menu">
+        <a href="#sedes">Sedes</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#goju-ryu">Goju-Ryu</a>
+        <a href="#clases">Clases</a>
+        <a href="#galeria" data-if-galeria>Galería</a>
+        <a href="#contacto" class="btn btn--sm">Inscribite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__kanji" aria-hidden="true">剛柔流</div>
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Karate-Do Goju-Ryu · Córdoba</p>
+          <h1>Shin-Do Kan Nippon<br><span>Karate-Do</span></h1>
+          <p class="lead">Entrenamiento tradicional de Okinawa para niños, cadetes y adultos.
+            Estamos en <strong data-count-sedes>6</strong> sedes de Córdoba: hay una cerca tuyo.</p>
+          <div class="hero__cta">
+            <a href="#sedes" class="btn">Encontrá tu sede</a>
+            <a href="#horarios" class="btn btn--ghost">Ver horarios</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong data-count-sedes>6</strong><span>sedes</span></li>
+            <li><strong data-count-dias>5</strong><span>días por semana</span></li>
+            <li><strong>Todas</strong><span>las edades</span></li>
+          </ul>
+        </div>
+        <div class="hero__seal">
+          <div class="sun" aria-hidden="true"></div>
+          <img src="assets/img/escudo-640.webp" alt="Escudo de Shin-Do Kan Nippon Karate-Do" width="640" height="620">
+        </div>
+      </div>
+    </section>
+
+    <!-- SEDES -->
+    <section class="section" id="sedes">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Cobertura en Córdoba</p>
+          <h2>¿Cuál es tu sede más cercana?</h2>
+          <p>Compartí tu ubicación o escribí tu barrio y te mostramos las sedes ordenadas por distancia.</p>
+        </header>
+
+        <div class="finder">
+          <button class="btn" id="btn-ubicacion" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            Usar mi ubicación
+          </button>
+          <span class="finder__or">o</span>
+          <form class="finder__form" id="form-barrio" autocomplete="off">
+            <label for="input-barrio" class="sr-only">Tu barrio o dirección</label>
+            <input id="input-barrio" type="search" placeholder="Tu barrio o dirección (ej: Alta Córdoba)" required>
+            <button class="btn btn--dark" type="submit">Buscar</button>
+          </form>
+        </div>
+        <p class="finder__status" id="finder-status" role="status" aria-live="polite"></p>
+
+        <div class="filters" role="group" aria-label="Filtrar por día">
+          <span>Filtrar por día:</span>
+          <button type="button" class="chip is-active" data-dia="0">Todos</button>
+          <button type="button" class="chip" data-dia="1">Lun</button>
+          <button type="button" class="chip" data-dia="2">Mar</button>
+          <button type="button" class="chip" data-dia="3">Mié</button>
+          <button type="button" class="chip" data-dia="4">Jue</button>
+          <button type="button" class="chip" data-dia="5">Vie</button>
+        </div>
+
+        <div class="sedes">
+          <div class="sedes__map" id="mapa" role="region" aria-label="Mapa de sedes"></div>
+          <ol class="sedes__list" id="lista-sedes"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORARIOS -->
+    <section class="section section--ink" id="horarios">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Semana de entrenamiento</p>
+          <h2>Horarios por día</h2>
+          <p>Todas las clases de todas las sedes, de lunes a viernes.</p>
+        </header>
+        <div class="week" id="semana"></div>
+      </div>
+    </section>
+
+    <!-- GOJU-RYU -->
+    <section class="section" id="goju-ryu">
+      <div class="wrap split">
+        <div class="split__kanji" aria-hidden="true">
+          <span>剛</span><span>柔</span><span>流</span>
+        </div>
+        <div>
+          <p class="eyebrow">Nuestro estilo</p>
+          <h2>Goju-Ryu: lo duro y lo suave</h2>
+          <p><strong>Go</strong> significa <em>duro</em>, <strong>Ju</strong> significa <em>suave</em> y
+            <strong>Ryu</strong>, <em>escuela</em>. Es uno de los grandes estilos tradicionales de karate,
+            nacido en Okinawa y sistematizado por el maestro Chōjun Miyagi a comienzos del siglo XX.</p>
+          <p>Combina técnicas firmes y directas con movimientos circulares, defensas a corta distancia
+            y un trabajo profundo de respiración y postura, como en la kata <em>Sanchin</em>.</p>
+          <ul class="pillars">
+            <li><b>Kihon</b> Técnica base: posiciones, golpes, patadas y bloqueos.</li>
+            <li><b>Kata</b> Formas tradicionales que transmiten el estilo.</li>
+            <li><b>Kumite</b> Combate con control y respeto por el compañero.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASES -->
+    <section class="section section--paper" id="clases">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Para toda la familia</p>
+          <h2>Clases por edad</h2>
+        </header>
+        <div class="cards">
+          <article class="card">
+            <div class="card__num">01</div>
+            <h3>Niños</h3>
+            <p>Coordinación, disciplina y confianza a través del juego y la técnica. Aprenden a respetar,
+              a concentrarse y a cuidarse.</p>
+          </article>
+          <article class="card">
+            <div class="card__num">02</div>
+            <h3>Cadetes</h3>
+            <p>Técnica, katas y kumite con más exigencia física. Un espacio para canalizar energía y
+              sumar objetivos con los exámenes de grado.</p>
+          </article>
+          <article class="card">
+            <div class="card__num">03</div>
+            <h3>Adultos</h3>
+            <p>Estado físico, defensa personal y bajar el estrés. Nunca es tarde para empezar:
+              cada uno avanza a su ritmo.</p>
+          </article>
+        </div>
+        <div class="assoc">
+          <img src="assets/img/icfkp.webp" alt="Logo ICFKP" width="497" height="368" loading="lazy">
+          <p>Escuela integrante de <strong>ICFKP</strong><br>
+            <span>Federación Confederada Internacional para la Propagación del Karate</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA (se muestra cuando hay fotos en js/datos.js) -->
+    <section class="section" id="galeria" hidden>
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">En el dojo</p>
+          <h2>Galería</h2>
+        </header>
+        <div class="filters" role="group" aria-label="Filtrar fotos">
+          <button type="button" class="chip is-active" data-grupo="hoy">Hoy</button>
+          <button type="button" class="chip" data-grupo="archivo">Nuestra historia</button>
+          <button type="button" class="chip" data-grupo="todas">Todas</button>
+        </div>
+        <div class="gallery" id="galeria-grid"></div>
+
+        <div id="videos-wrap" hidden>
+          <h3 class="videos__title">Videos</h3>
+          <div class="videos" id="videos-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+      <button class="lightbox__close" type="button" aria-label="Cerrar">×</button>
+      <button class="lightbox__nav lightbox__prev" type="button" aria-label="Foto anterior">‹</button>
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button class="lightbox__nav lightbox__next" type="button" aria-label="Foto siguiente">›</button>
+    </dialog>
+
+    <!-- CONTACTO -->
+    <section class="section section--red" id="contacto">
+      <div class="wrap contact">
+        <div>
+          <p class="eyebrow eyebrow--light">Inscripciones</p>
+          <h2>Sumate al dojo</h2>
+          <p>Elegí la sede más cómoda y acercate en el horario de clase.
+            Ahí te informan sobre inscripción y cuotas.</p>
+        </div>
+        <div class="contact__side">
+          <div class="contact__actions" id="contacto-acciones">
+            <a href="#sedes" class="btn btn--light">Buscar mi sede</a>
+          </div>
+          <div class="social social--light" data-social></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="assets/img/escudo-192.webp" alt="" width="56" height="54" loading="lazy">
+        <div>
+          <strong>Shin-Do Kan Nippon Karate-Do</strong>
+          <span>Goju-Ryu · Córdoba, Argentina</span>
+        </div>
+      </div>
+      <p class="footer__kanji" aria-hidden="true">空手道</p>
+      <div class="social" data-social></div>
+      <p class="footer__copy">© <span id="anio"></span> Shin-Do Kan Nippon. Mapa: © OpenStreetMap.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
